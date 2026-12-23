@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MYcricket — All-in-One Cricket Super App</title>
+  <title>MYcricket — All-in-One Cricket Suite</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#d4af37">
+  <meta name="theme-color" content="#d4af37" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,673 +20,268 @@
       }
     };
   </script>
-  <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    .gold-grad { background: linear-gradient(135deg, #f5e08e 0%, #d4af37 45%, #8a6614 100%); }
-    .poster-card { background: radial-gradient(circle at top right, rgba(212,175,55,0.22), transparent 55%), linear-gradient(160deg, #17140d 0%, #090b0f 70%, #050608 100%); }
-  </style>
 </head>
-<body class="bg-obsidian text-slate-100 min-h-screen flex flex-col">
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-amber-500/25">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<body class="bg-obsidian text-slate-100 min-h-screen">
+  <div class="max-w-5xl mx-auto p-4 space-y-5">
+    <header class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl gold-grad text-slate-950 font-black flex items-center justify-center text-lg shadow">MC</div>
+        <div class="w-11 h-11 rounded-xl bg-gold text-obsidian font-extrabold flex items-center justify-center">MC</div>
         <div>
-          <h1 class="text-lg font-extrabold tracking-wide text-amber-400">MYcricket</h1>
-          <p class="text-[11px] text-slate-400">Live Score • Auction • Fixtures • Posters</p>
+          <h1 class="text-xl font-bold text-gold">MYcricket</h1>
+          <p class="text-xs text-slate-400">Live Score • Auction • Fixtures • Posters</p>
         </div>
       </div>
-      <nav id="navTabs" class="flex flex-wrap gap-1.5 text-xs font-semibold">
-        <button data-tab="home" class="tab-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950">Home</button>
-        <button data-tab="tournaments" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Tournaments</button>
-        <button data-tab="auction" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Auction</button>
-        <button data-tab="scoring" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Live Scoring</button>
-        <button data-tab="scorecard" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Scorecard</button>
-        <button data-tab="players" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Players</button>
-        <button data-tab="teams" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">Teams & Posters</button>
-      </nav>
-      <div class="flex items-center gap-2">
-        <button id="themeToggle" class="px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs hover:border-amber-400">Light/Dark</button>
-        <button id="resetData" class="px-2.5 py-1.5 rounded-lg border border-rose-500/40 text-rose-300 text-xs hover:bg-rose-500/10">Reset</button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Light/Dark</button>
+        <button type="button" onclick="resetApp()" class="px-3 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-800 text-sm">Reset</button>
       </div>
+    </header>
+
+    <nav id="navTabs" class="flex flex-wrap gap-2">
+      <button data-tab="home" onclick="switchTab('home')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-gold text-obsidian">Home</button>
+      <button data-tab="tournaments" onclick="switchTab('tournaments')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Tournaments</button>
+      <button data-tab="auction" onclick="switchTab('auction')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Auction</button>
+      <button data-tab="scoring" onclick="switchTab('scoring')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Live Scoring</button>
+      <button data-tab="scorecard" onclick="switchTab('scorecard')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Scorecard</button>
+      <button data-tab="players" onclick="switchTab('players')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Players</button>
+      <button data-tab="posters" onclick="switchTab('posters')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800">Teams &amp; Posters</button>
+    </nav>
+
+    <div class="bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs px-4 py-2.5 rounded-xl">
+      LIVE: MYcricket Super Cup Ready • Unlimited Teams • Auction &amp; Ball-by-Ball Scoring
     </div>
-    <!-- Ticker -->
-    <div class="bg-amber-500/10 border-t border-amber-500/20 px-4 py-1.5 text-xs text-amber-300 overflow-hidden whitespace-nowrap">
-      <span id="liveTicker">LIVE: MYcricket Super Cup Ready • Unlimited Teams • 72-Player Auction Pool • Ball-by-Ball Scoring</span>
-    </div>
-  </header>
 
-  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
-    <!-- HOME -->
-    <section id="tab-home" class="tab-panel space-y-6">
-      <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-          <h2 class="text-base font-bold text-amber-400 mb-3">Quick Actions</h2>
-          <div class="grid grid-cols-2 gap-3 text-sm">
-            <button onclick="switchTab('auction')" class="p-3 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-left">🔨 Start Live Auction</button>
-            <button onclick="switchTab('scoring')" class="p-3 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-left">🏏 Ball-by-Ball Scoring</button>
-            <button onclick="switchTab('teams')" class="p-3 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-left">➕ Add Unlimited Teams</button>
-            <button onclick="switchTab('tournaments')" class="p-3 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-left">🏆 Generate Fixtures</button>
-          </div>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-          <h2 class="text-base font-bold text-amber-400 mb-3">Leaderboards (Orange & Purple Cap)</h2>
-          <div id="homeLeaders" class="space-y-2 text-sm"></div>
+    <section id="view-home" class="view-panel space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="font-semibold text-gold">Quick Actions</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="switchTab('auction')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left font-medium">🔨 Start Live Auction</button>
+          <button type="button" onclick="switchTab('scoring')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left font-medium">🏏 Ball-by-Ball Scoring</button>
+          <button type="button" onclick="switchTab('posters')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left font-medium">➕ Add Unlimited Teams</button>
+          <button type="button" onclick="generateFixtures()" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left font-medium">🏆 Generate Fixtures</button>
         </div>
       </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-        <h2 class="text-base font-bold text-amber-400 mb-3">Recent & Live Matches</h2>
-        <div id="homeMatches" class="grid md:grid-cols-2 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- TOURNAMENTS -->
-    <section id="tab-tournaments" class="tab-panel hidden space-y-6">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-amber-400">Tournaments, Fixtures & Points Table</h2>
-          <p class="text-xs text-slate-400">Automatically synced with all teams added in Teams & Posters.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-semibold text-gold mb-2">Leaderboards (Orange &amp; Purple Cap)</h3>
+          <p id="homeLeaders" class="text-sm text-slate-300"></p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <select id="fixtureFormat" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <option value="league">League (Round-Robin)</option>
-            <option value="knockout">Knockout</option>
-          </select>
-          <button id="genFixturesBtn" class="px-4 py-2 rounded-lg gold-grad text-slate-950 font-bold text-sm">Generate Fixtures</button>
-        </div>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-6">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
-          <h3 class="font-bold text-amber-300 mb-3">Points Table (NRR)</h3>
-          <table class="w-full text-sm text-left">
-            <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
-              <tr><th class="py-2">Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr>
-            </thead>
-            <tbody id="pointsTableBody" class="divide-y divide-slate-800/70"></tbody>
-          </table>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-          <h3 class="font-bold text-amber-300 mb-3">Fixtures</h3>
-          <div id="fixturesList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-semibold text-gold mb-2">Recent &amp; Live Matches</h3>
+          <div id="homeFixtures" class="text-sm text-slate-300 space-y-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- AUCTION -->
-    <section id="tab-auction" class="tab-panel hidden space-y-6">
-      <div class="grid lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-slate-900/80 border border-amber-500/30 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-lg font-bold text-amber-400">Live Auction Bidding</h2>
-            <span id="auctionPoolMeta" class="text-xs bg-slate-800 px-3 py-1 rounded-full text-amber-300"></span>
-          </div>
-          <div id="auctionStage" class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4"></div>
-          <div class="flex flex-wrap gap-2">
-            <button id="bid1k" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold">+₹1,000</button>
-            <button id="bid2k" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold">+₹2,000</button>
-            <button id="bid5k" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold">+₹5,000</button>
-            <button id="soldBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm">SOLD</button>
-            <button id="unsoldBtn" class="px-4 py-2 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-sm">UNSOLD</button>
-            <button id="nextPlayerBtn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Next Player</button>
-            <button id="undoAuctionBtn" class="px-3 py-2 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-sm">Undo</button>
-          </div>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <h3 class="font-bold text-amber-300">+ Add Custom Player to Pool</h3>
-          <form id="addPlayerForm" class="space-y-2.5 text-sm">
-            <input id="newPlayerName" required placeholder="Player Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-            <select id="newPlayerRole" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2">
-              <option>Batsman</option><option>Bowler</option><option>All-Rounder</option><option>Wicket-Keeper</option>
-            </select>
-            <input id="newPlayerBase" type="number" value="5000" min="1000" step="500" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-            <button class="w-full py-2 rounded-lg gold-grad text-slate-950 font-bold">Add to Auction Pool</button>
-          </form>
-          <div class="border-t border-slate-800 pt-3">
-            <h4 class="text-xs uppercase text-slate-400 mb-2">Team Purses & Max Bid Guard</h4>
-            <div id="auctionPurses" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
-          </div>
-        </div>
+    <section id="view-tournaments" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <h2 class="font-semibold text-gold">Fixtures &amp; Tournaments</h2>
+      <button type="button" onclick="generateFixtures()" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian text-sm font-semibold">Generate Fixtures</button>
+      <div id="fixturesList" class="space-y-2 text-sm"></div>
+    </section>
+
+    <section id="view-auction" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <h2 class="font-semibold text-gold">Live Auction</h2>
+      <div class="flex flex-wrap gap-2">
+        <input id="auctionPlayer" type="text" placeholder="Player name" class="px-3 py-2 rounded-lg bg-slate-800 text-sm flex-1 min-w-[160px]" />
+        <input id="auctionBid" type="number" placeholder="Bid (₹)" value="100" class="px-3 py-2 rounded-lg bg-slate-800 text-sm w-28" />
+        <select id="auctionTeam" class="px-3 py-2 rounded-lg bg-slate-800 text-sm"></select>
+        <button type="button" onclick="sellPlayer()" class="px-4 py-2 rounded-lg bg-gold text-obsidian text-sm font-semibold">Sold</button>
+      </div>
+      <div id="auctionLog" class="space-y-1 text-sm text-slate-300"></div>
+    </section>
+
+    <section id="view-scoring" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <h2 class="font-semibold text-gold">Ball-by-Ball Scoring</h2>
+      <div class="text-2xl font-bold" id="liveScoreText">0 / 0 (0.0 ov)</div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="addBall(0,false)" class="px-3 py-2 rounded-lg bg-slate-800">0</button>
+        <button type="button" onclick="addBall(1,false)" class="px-3 py-2 rounded-lg bg-slate-800">1</button>
+        <button type="button" onclick="addBall(2,false)" class="px-3 py-2 rounded-lg bg-slate-800">2</button>
+        <button type="button" onclick="addBall(4,false)" class="px-3 py-2 rounded-lg bg-emerald-700">4</button>
+        <button type="button" onclick="addBall(6,false)" class="px-3 py-2 rounded-lg bg-amber-600 text-obsidian font-bold">6</button>
+        <button type="button" onclick="addBall(0,true)" class="px-3 py-2 rounded-lg bg-red-700">Wicket</button>
       </div>
     </section>
 
-    <!-- LIVE SCORING -->
-    <section id="tab-scoring" class="tab-panel hidden space-y-6">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div class="grid sm:grid-cols-4 gap-3 text-sm">
-          <select id="batTeamSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2"></select>
-          <select id="bowlTeamSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2"></select>
-          <input id="oversLimit" type="number" value="10" min="1" max="50" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" placeholder="Overs" />
-          <input id="targetInput" type="number" placeholder="Target (optional)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-        </div>
-        <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div id="scoreTitle" class="text-sm text-amber-300 font-semibold"></div>
-            <div id="scoreBig" class="text-4xl font-black text-white mt-1">0/0 <span class="text-lg font-normal text-slate-400">(0.0 ov)</span></div>
-            <div id="scoreMeta" class="text-xs text-slate-400 mt-1">CRR: 0.00</div>
-          </div>
-          <div id="overTimeline" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="addBall(0)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">0</button>
-          <button onclick="addBall(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">1</button>
-          <button onclick="addBall(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">2</button>
-          <button onclick="addBall(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">3</button>
-          <button onclick="addBall(4)" class="px-4 py-2.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold">4</button>
-          <button onclick="addBall(6)" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">6</button>
-          <button onclick="addExtra('WD')" class="px-3 py-2.5 rounded-xl bg-amber-500/20 text-amber-300 font-semibold text-sm">Wide</button>
-          <button onclick="addExtra('NB')" class="px-3 py-2.5 rounded-xl bg-amber-500/20 text-amber-300 font-semibold text-sm">No-Ball</button>
-          <button onclick="addWicket()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-bold">Wicket</button>
-          <button onclick="undoBall()" class="px-3 py-2.5 rounded-xl bg-slate-700 text-sm">Undo</button>
-          <button onclick="saveMatchResult()" class="px-4 py-2.5 rounded-xl gold-grad text-slate-950 font-bold text-sm ml-auto">Save Match</button>
-        </div>
-      </div>
+    <section id="view-scorecard" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+      <h2 class="font-semibold text-gold">Scorecard Summary</h2>
+      <div id="scorecardSummary" class="text-sm text-slate-300"></div>
     </section>
 
-    <!-- SCORECARD -->
-    <section id="tab-scorecard" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-        <h2 class="text-lg font-bold text-amber-400 mb-3">Live Match View & Commentary</h2>
-        <div id="commentaryFeed" class="space-y-2 text-sm max-h-80 overflow-y-auto"></div>
-      </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-        <h3 class="font-bold text-amber-300 mb-3">Completed Matches</h3>
-        <div id="completedMatchesList" class="grid md:grid-cols-2 gap-3 text-sm"></div>
-      </div>
+    <section id="view-players" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+      <h2 class="font-semibold text-gold">Sold Players</h2>
+      <div id="playersList" class="space-y-1 text-sm text-slate-300"></div>
     </section>
 
-    <!-- PLAYERS -->
-    <section id="tab-players" class="tab-panel hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-lg font-bold text-amber-400">Player Profiles & Auction Pool (72+)</h2>
-        <input id="playerSearch" placeholder="Search player or role..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm w-64" />
+    <section id="view-posters" class="view-panel hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+      <h2 class="font-semibold text-gold">Teams &amp; Poster Generator</h2>
+      <div class="flex flex-wrap gap-2">
+        <input id="newTeamName" type="text" placeholder="New team name" class="px-3 py-2 rounded-lg bg-slate-800 text-sm flex-1 min-w-[180px]" />
+        <button type="button" onclick="addTeam()" class="px-4 py-2 rounded-lg bg-gold text-obsidian text-sm font-semibold">Add Team</button>
       </div>
-      <div id="playersGrid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-    </section>
-
-    <!-- TEAMS & POSTERS -->
-    <section id="tab-teams" class="tab-panel hidden space-y-6">
-      <div class="grid lg:grid-cols-2 gap-6">
-        <form id="addTeamForm" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-sm">
-          <h2 class="text-lg font-bold text-amber-400">Add Unlimited Team</h2>
-          <input id="teamName" required placeholder="Team Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-          <input id="teamSponsor" required placeholder="Sponsor Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-          <div class="grid grid-cols-2 gap-3">
-            <input id="teamCaptain" required placeholder="Captain" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-            <input id="teamIcon" required placeholder="Icon Player" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <input id="teamPurse" type="number" value="100000" min="10000" step="5000" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" />
-            <input id="teamPhoto" type="file" accept="image/*" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs" />
-          </div>
-          <button class="w-full py-2.5 rounded-xl gold-grad text-slate-950 font-bold">Add Team</button>
-        </form>
-
-        <!-- Metallic Gold/Black Poster (NO tournament name) -->
-        <div class="bg-slate-900/80 border border-amber-500/30 rounded-2xl p-5 flex flex-col items-center space-y-4">
-          <canvas id="posterCanvas" width="600" height="750" class="w-full max-w-sm rounded-2xl border border-amber-500/40 poster-card"></canvas>
-          <div class="flex flex-wrap gap-2 justify-center">
-            <select id="posterTeamSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm"></select>
-            <button id="downloadPosterBtn" class="px-4 py-2 rounded-lg gold-grad text-slate-950 font-bold text-sm">Download PNG</button>
-          </div>
-        </div>
+      <div id="teamsList" class="grid sm:grid-cols-2 gap-2"></div>
+      <div class="space-y-2">
+        <select id="posterTeamSelect" onchange="drawPoster()" class="px-3 py-2 rounded-lg bg-slate-800 text-sm"></select>
+        <canvas id="posterCanvas" width="600" height="260" class="w-full max-w-xl rounded-xl border border-slate-700 bg-slate-950"></canvas>
       </div>
-
-      <div id="teamsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
-  </main>
-
-  <footer class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
-    MYcricket • LocalStorage Offline Ready • WhatsApp: +91 8758790964 • pratiktirgar123@gmail.com
-  </footer>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'mycricket_v3_state';
-    const ROLES = ['Batsman', 'Bowler', 'All-Rounder', 'Wicket-Keeper'];
-
-    function seedPlayers() {
-      const names = [
-        'Aarav Patel','Rohan Sharma','Vikram Jadeja','Karan Mehta','Dev Desai','Harsh Solanki','Yash Rathod','Nikhil Parmar',
-        'Siddharth Gohil','Manan Shah','Pratik Trivedi','Dhruv Joshi','Kunal Chauhan','Ritesh Makwana','Meet Pandya','Jayesh Vaghela',
-        ' Parth Barot','Chirag Thakor','Bhavesh Modi','Akash Nair','Tushar Verma','Sagar Kulkarni','Omkar Deshmukh','Ankit Yadav',
-        'Deepak Tiwari','Rahul Dubey','Mohit Mishra','Sandeep Gill','Arjun Kapoor','Varun Malhotra','Rishabh Rana','Kabir Bedi',
-        'Naman Agarwal','Gaurav Gupta','Tarun Bansal','Vivek Choudhary','Piyush Jain','Sumit Rawat','Hemant Negi','Ajay Bisht',
-        'Kishan Rawal','Dinesh Ahir','Mahesh Rabari','Hitesh Darji','Jigar Soni','Kamlesh Prajapati','Chetan Panchal','Viral Kapadia',
-        'Nirav Amin','Fenil Bhatt','Urvesh Dave','Ronak Oza','Darshan Kothari','Mihir Parikh','Ketan Chokshi','Tejas Mehta',
-        'Bhargav Patel','Smit Shah','hardik Desai','Rajan Solanki','Vinit Rathod','Mayur Parmar','Anirudh Gohil','Shubham Joshi',
-        'Pranav Chauhan','Aditya Makwana','Yuvraj Pandya','kartik Vaghela','Devansh Barot','Samir Thakor','Raghav Modi','Aryan Nair'
-      ];
-      return names.map((name, i) => ({
-        id: 'P' + (i + 1),
-        name: name.trim(),
-        role: ROLES[i % ROLES.length],
-        basePrice: 5000 + (i % 4) * 2500,
-        soldPrice: 0,
-        teamId: null,
-        status: 'PENDING',
-        runs: (i * 17) % 240,
-        wickets: (i * 3) % 14
-      }));
-    }
-
-    function defaultState() {
-      const teams = [
-        { id: 'T1', name: 'Idar Royals', sponsor: 'PD's Creative', captain: 'Aarav Patel', icon: 'Vikram Jadeja', purse: 100000, photo: '' },
-        { id: 'T2', name: 'Sabarmati Strikers', sponsor: 'Gujarat Gold', captain: 'Rohan Sharma', icon: 'Karan Mehta', purse: 100000, photo: '' },
-        { id: 'T3', name: 'Aravalli Lions', sponsor: 'Sahkari Agro', captain: 'Dev Desai', icon: 'Harsh Solanki', purse: 100000, photo: '' },
-        { id: 'T4', name: 'Kankaria Knights', sponsor: 'Riverfront Motors', captain: 'Yash Rathod', icon: 'Nikhil Parmar', purse: 100000, photo: '' }
-      ];
-      return {
-        teams,
-        players: seedPlayers(),
-        auctionIndex: 0,
-        currentBid: 5000,
-        currentBidderId: null,
-        auctionHistory: [],
-        fixtures: [],
-        completedMatches: [],
-        scoring: {
-          batTeamId: 'T1', bowlTeamId: 'T2', oversLimit: 10, target: null,
-          runs: 0, wickets: 0, balls: 0, timeline: [], commentary: [], history: []
-        }
-      };
-    }
+    const STORAGE_KEY = 'mycricket_state_v1';
+    const defaultState = () => ({
+      tab: 'home',
+      teams: [
+        { id: 't1', name: 'Royal Strikers' },
+        { id: 't2', name: 'Idar Titans' }
+      ],
+      players: [],
+      fixtures: [],
+      score: { runs: 0, wickets: 0, balls: 0 }
+    });
 
     let state = loadState();
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : defaultState();
-      } catch { return defaultState(); }
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
     }
+
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = 'tab-btn px-3 py-1.5 rounded-lg ' + (active ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 hover:bg-slate-700');
-      });
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function resetApp() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
       renderAll();
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    document.getElementById('themeToggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-    document.getElementById('resetData').addEventListener('click', () => {
-      if (confirm('Reset all MYcricket data?')) { state = defaultState(); saveState(); renderAll(); }
-    });
-
-    function getTeam(id) { return state.teams.find(t => t.id === id); }
-    function teamSpent(teamId) { return state.players.filter(p => p.teamId === teamId).reduce((s, p) => s + p.soldPrice, 0); }
-    function teamRemaining(team) { return team.purse - teamSpent(team.id); }
-    function teamAuctionCount(teamId) { return state.players.filter(p => p.teamId === teamId).length; }
-    function maxBidForTeam(team) {
-      const rem = teamRemaining(team);
-      const slotsLeft = Math.max(0, 9 - teamAuctionCount(team.id));
-      if (slotsLeft === 0) return 0;
-      const minReserve = (slotsLeft - 1) * 5000;
-      return Math.max(0, rem - minReserve);
-    }
-
-    function renderHome() {
-      const soldCount = state.players.filter(p => p.status === 'SOLD').length;
-      document.getElementById('kpiGrid').innerHTML = [
-        ['Teams', state.teams.length],
-        ['Auction Pool', state.players.length],
-        ['Players Sold', soldCount],
-        ['Matches Played', state.completedMatches.length]
-      ].map(([l, v]) => `<div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4"><div class="text-xs text-slate-400">${l}</div><div class="text-2xl font-black text-amber-400 mt-1">${v}</div></div>`).join('');
-
-      const topBat = [...state.players].sort((a,b) => b.runs - a.runs).slice(0,3);
-      const topBowl = [...state.players].sort((a,b) => b.wickets - a.wickets).slice(0,3);
-      document.getElementById('homeLeaders').innerHTML = `
-        <div class="text-xs uppercase text-amber-300 font-bold">Orange Cap</div>
-        ${topBat.map(p => `<div class="flex justify-between bg-slate-950/60 px-3 py-1.5 rounded-lg"><span>${p.name}</span><span class="text-amber-400 font-bold">${p.runs} runs</span></div>`).join('')}
-        <div class="text-xs uppercase text-purple-300 font-bold pt-2">Purple Cap</div>
-        ${topBowl.map(p => `<div class="flex justify-between bg-slate-950/60 px-3 py-1.5 rounded-lg"><span>${p.name}</span><span class="text-purple-400 font-bold">${p.wickets} wkts</span></div>`).join('')}
-      `;
-
-      document.getElementById('homeMatches').innerHTML = state.completedMatches.length
-        ? state.completedMatches.slice(-4).reverse().map(m => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><div class="font-bold text-amber-300">${m.batTeam} vs ${m.bowlTeam}</div><div class="text-xs text-slate-400">${m.runs}/${m.wickets} in ${m.overs} ov</div></div>`).join('')
-        : '<div class="text-sm text-slate-400">No completed matches yet. Use Live Scoring to record one.</div>';
-    }
-
-    function renderTournaments() {
-      const table = state.teams.map(t => ({
-        name: t.name, p: 0, w: 0, l: 0, pts: 0, rf: 0, ra: 0
-      }));
-      const map = Object.fromEntries(table.map(r => [r.name, r]));
-      state.completedMatches.forEach(m => {
-        if (!map[m.batTeam] || !map[m.bowlTeam]) return;
-        map[m.batTeam].p++; map[m.bowlTeam].p++;
-        map[m.batTeam].rf += m.runs; map[m.bowlTeam].ra += m.runs;
-        if (m.target && m.runs >= m.target) {
-          map[m.batTeam].w++; map[m.batTeam].pts += 2; map[m.bowlTeam].l++;
-        } else {
-          map[m.bowlTeam].w++; map[m.bowlTeam].pts += 2; map[m.batTeam].l++;
-        }
-      });
-      table.sort((a,b) => b.pts - a.pts || (b.rf - b.ra) - (a.rf - a.ra));
-      document.getElementById('pointsTableBody').innerHTML = table.map(r => {
-        const nrr = r.p ? ((r.rf - r.ra) / (r.p * 10)).toFixed(2) : '0.00';
-        return `<tr><td class="py-2 font-semibold">${r.name}</td><td>${r.p}</td><td>${r.w}</td><td>${r.l}</td><td class="text-amber-400 font-bold">${r.pts}</td><td>${nrr}</td></tr>`;
-      }).join('');
-
-      document.getElementById('fixturesList').innerHTML = state.fixtures.length
-        ? state.fixtures.map((f,i) => `<div class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm flex justify-between"><span>M${i+1}: ${f.a} vs ${f.b}</span><span class="text-xs text-amber-300">${f.stage}</span></div>`).join('')
-        : '<div class="text-sm text-slate-400">Click Generate Fixtures to build a schedule.</div>';
-    }
-
-    document.getElementById('genFixturesBtn').addEventListener('click', () => {
-      const names = state.teams.map(t => t.name);
-      const format = document.getElementById('fixtureFormat').value;
-      const fixtures = [];
-      if (format === 'league') {
-        for (let i = 0; i < names.length; i++) {
-          for (let j = i + 1; j < names.length; j++) {
-            fixtures.push({ a: names[i], b: names[j], stage: 'League' });
-          }
-        }
-      } else {
-        for (let i = 0; i < names.length; i += 2) {
-          fixtures.push({ a: names[i], b: names[i+1] || 'BYE', stage: 'Knockout R1' });
-        }
-      }
-      state.fixtures = fixtures;
+    function switchTab(tab) {
+      state.tab = tab;
       saveState();
-      renderTournaments();
-    });
-
-    function renderAuction() {
-      const p = state.players[state.auctionIndex % state.players.length];
-      document.getElementById('auctionPoolMeta').textContent = `Player ${(state.auctionIndex % state.players.length) + 1} / ${state.players.length} • ${p.status}`;
-      const bidder = state.currentBidderId ? getTeam(state.currentBidderId) : null;
-      document.getElementById('auctionStage').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div class="text-xs uppercase text-amber-400 font-bold">${p.role} • ${p.id}</div>
-            <div class="text-3xl font-black text-white">${p.name}</div>
-            <div class="text-xs text-slate-400 mt-1">Base Price: ₹${p.basePrice.toLocaleString()}</div>
-          </div>
-          <div class="text-right">
-            <div class="text-xs text-slate-400">Current Bid</div>
-            <div class="text-3xl font-black text-emerald-400">₹${Math.max(p.basePrice, state.currentBid).toLocaleString()}</div>
-            <div class="text-xs text-amber-300 mt-1">Bidder: ${bidder ? bidder.name : 'None'}</div>
-          </div>
-        </div>
-      `;
-      document.getElementById('auctionPurses').innerHTML = state.teams.map(t => {
-        const rem = teamRemaining(t);
-        const maxB = maxBidForTeam(t);
-        const count = teamAuctionCount(t.id);
-        return `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 flex justify-between items-center">
-          <div><div class="font-bold text-white">${t.name}</div><div class="text-slate-400">Squad: ${3+count}/12 (Auction ${count}/9)</div></div>
-          <div class="text-right"><div class="text-amber-300 font-bold">Rem ₹${rem.toLocaleString()}</div><div class="text-emerald-400">Max ₹${maxB.toLocaleString()}</div></div>
-        </div>`;
-      }).join('');
+      renderAll();
     }
 
-    function bumpBid(inc) {
-      const p = state.players[state.auctionIndex % state.players.length];
-      const nextBid = (state.currentBidderId ? state.currentBid : p.basePrice) + (state.currentBidderId ? inc : 0);
-      const eligible = state.teams.find(t => maxBidForTeam(t) >= nextBid && t.id !== state.currentBidderId) || state.teams.find(t => maxBidForTeam(t) >= nextBid);
-      if (!eligible) return alert('No team has enough Max Bid remaining for ₹' + nextBid.toLocaleString());
-      state.currentBid = nextBid;
-      state.currentBidderId = eligible.id;
-      saveState(); renderAuction();
+    function addTeam() {
+      const input = document.getElementById('newTeamName');
+      const name = (input.value || '').trim();
+      if (!name) return;
+      state.teams.push({ id: 't_' + Date.now(), name });
+      input.value = '';
+      saveState();
+      renderAll();
     }
-    document.getElementById('bid1k').onclick = () => bumpBid(1000);
-    document.getElementById('bid2k').onclick = () => bumpBid(2000);
-    document.getElementById('bid5k').onclick = () => bumpBid(5000);
-
-    document.getElementById('soldBtn').onclick = () => {
-      const p = state.players[state.auctionIndex % state.players.length];
-      if (!state.currentBidderId) return alert('Place a bid first.');
-      const price = Math.max(p.basePrice, state.currentBid);
-      state.auctionHistory.push({ playerId: p.id, prevStatus: p.status, prevTeamId: p.teamId, prevPrice: p.soldPrice, index: state.auctionIndex });
-      p.status = 'SOLD'; p.teamId = state.currentBidderId; p.soldPrice = price;
-      advanceAuction();
-    };
-    document.getElementById('unsoldBtn').onclick = () => {
-      const p = state.players[state.auctionIndex % state.players.length];
-      state.auctionHistory.push({ playerId: p.id, prevStatus: p.status, prevTeamId: p.teamId, prevPrice: p.soldPrice, index: state.auctionIndex });
-      p.status = 'UNSOLD'; p.teamId = null; p.soldPrice = 0;
-      advanceAuction();
-    };
-    document.getElementById('nextPlayerBtn').onclick = () => advanceAuction();
-    document.getElementById('undoAuctionBtn').onclick = () => {
-      const last = state.auctionHistory.pop();
-      if (!last) return;
-      const p = state.players.find(x => x.id === last.playerId);
-      if (p) { p.status = last.prevStatus; p.teamId = last.prevTeamId; p.soldPrice = last.prevPrice; }
-      state.auctionIndex = last.index;
-      state.currentBidderId = null; state.currentBid = p ? p.basePrice : 5000;
-      saveState(); renderAuction();
-    };
-    function advanceAuction() {
-      state.auctionIndex = (state.auctionIndex + 1) % state.players.length;
-      const nextP = state.players[state.auctionIndex];
-      state.currentBid = nextP.basePrice;
-      state.currentBidderId = null;
-      saveState(); renderAll();
-    }
-
-    document.getElementById('addPlayerForm').addEventListener('submit', e => {
-      e.preventDefault();
-      state.players.push({
-        id: 'P' + (state.players.length + 1),
-        name: document.getElementById('newPlayerName').value.trim(),
-        role: document.getElementById('newPlayerRole').value,
-        basePrice: Number(document.getElementById('newPlayerBase').value) || 5000,
-        soldPrice: 0, teamId: null, status: 'PENDING', runs: 0, wickets: 0
-      });
-      e.target.reset();
-      saveState(); renderAll();
-    });
-
-    function renderScoring() {
-      const opts = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-      const batSel = document.getElementById('batTeamSelect');
-      const bowlSel = document.getElementById('bowlTeamSelect');
-      batSel.innerHTML = opts; bowlSel.innerHTML = opts;
-      batSel.value = state.scoring.batTeamId || state.teams[0]?.id;
-      bowlSel.value = state.scoring.bowlTeamId || state.teams[1]?.id || state.teams[0]?.id;
-      batSel.onchange = () => { state.scoring.batTeamId = batSel.value; saveState(); renderScoring(); };
-      bowlSel.onchange = () => { state.scoring.bowlTeamId = bowlSel.value; saveState(); renderScoring(); };
-
-      const s = state.scoring;
-      const overs = `${Math.floor(s.balls/6)}.${s.balls%6}`;
-      const crr = s.balls ? ((s.runs / s.balls) * 6).toFixed(2) : '0.00';
-      document.getElementById('scoreTitle').textContent = `${getTeam(s.batTeamId)?.name || 'Batting'} vs ${getTeam(s.bowlTeamId)?.name || 'Bowling'}`;
-      document.getElementById('scoreBig').innerHTML = `${s.runs}/${s.wickets} <span class="text-lg font-normal text-slate-400">(${overs} / ${s.oversLimit} ov)</span>`;
-      document.getElementById('scoreMeta').textContent = `CRR: ${crr}${s.target ? ` • Target: ${s.target} (Need ${Math.max(0, s.target - s.runs)})` : ''}`;
-      document.getElementById('overTimeline').innerHTML = s.timeline.slice(-12).map(b => `<span class="px-2 py-1 rounded bg-slate-800 text-xs font-bold text-amber-300">${b}</span>`).join('');
-    }
-
-    function pushScoringSnapshot() { state.scoring.history.push(JSON.stringify({ ...state.scoring, history: [] })); }
-    function addBall(runs) {
-      pushScoringSnapshot();
-      const s = state.scoring;
-      s.runs += runs; s.balls += 1; s.timeline.push(String(runs));
-      s.commentary.unshift(`Ball ${Math.floor((s.balls-1)/6)}.${(s.balls-1)%6+1}: ${runs} run(s)`);
-      saveState(); renderScoring(); renderScorecard();
-    }
-    function addExtra(type) {
-      pushScoringSnapshot();
-      const s = state.scoring;
-      s.runs += 1; s.timeline.push(type);
-      s.commentary.unshift(`Extra (${type}): +1 run`);
-      saveState(); renderScoring(); renderScorecard();
-    }
-    function addWicket() {
-      pushScoringSnapshot();
-      const s = state.scoring;
-      s.wickets += 1; s.balls += 1; s.timeline.push('W');
-      s.commentary.unshift(`WICKET! Score ${s.runs}/${s.wickets}`);
-      saveState(); renderScoring(); renderScorecard();
-    }
-    function undoBall() {
-      const snap = state.scoring.history.pop();
-      if (!snap) return;
-      const parsed = JSON.parse(snap);
-      parsed.history = state.scoring.history;
-      state.scoring = parsed;
-      saveState(); renderScoring(); renderScorecard();
-    }
-    function saveMatchResult() {
-      const s = state.scoring;
-      state.completedMatches.push({
-        batTeam: getTeam(s.batTeamId)?.name || 'Team A',
-        bowlTeam: getTeam(s.bowlTeamId)?.name || 'Team B',
-        runs: s.runs, wickets: s.wickets,
-        overs: `${Math.floor(s.balls/6)}.${s.balls%6}`,
-        target: Number(document.getElementById('targetInput').value) || null
-      });
-      state.scoring = { batTeamId: s.bowlTeamId, bowlTeamId: s.batTeamId, oversLimit: s.oversLimit, target: null, runs: 0, wickets: 0, balls: 0, timeline: [], commentary: s.commentary, history: [] };
-      saveState(); alert('Match saved to Scorecard & Points Table!'); renderAll();
-    }
-
-    function renderScorecard() {
-      document.getElementById('commentaryFeed').innerHTML = state.scoring.commentary.length
-        ? state.scoring.commentary.map(c => `<div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">${c}</div>`).join('')
-        : '<div class="text-slate-400">No balls bowled yet.</div>';
-      document.getElementById('completedMatchesList').innerHTML = state.completedMatches.length
-        ? state.completedMatches.map(m => `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><div class="font-bold text-amber-300">${m.batTeam} vs ${m.bowlTeam}</div><div class="text-slate-300">${m.runs}/${m.wickets} (${m.overs} ov)</div></div>`).join('')
-        : '<div class="text-slate-400">No completed matches yet.</div>';
-    }
-
-    function renderPlayers() {
-      const q = (document.getElementById('playerSearch').value || '').toLowerCase();
-      const list = state.players.filter(p => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q));
-      document.getElementById('playersGrid').innerHTML = list.map(p => {
-        const team = p.teamId ? getTeam(p.teamId)?.name : null;
-        return `<div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 text-sm">
-          <div class="font-bold text-white">${p.name}</div>
-          <div class="text-xs text-amber-300">${p.role} • Base ₹${p.basePrice.toLocaleString()}</div>
-          <div class="text-xs text-slate-400 mt-1">${p.status === 'SOLD' ? `SOLD: ${team} (₹${p.soldPrice.toLocaleString()})` : p.status}</div>
-        </div>`;
-      }).join('');
-    }
-    document.getElementById('playerSearch').addEventListener('input', renderPlayers);
-
-    document.getElementById('addTeamForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const file = document.getElementById('teamPhoto').files[0];
-      let photo = '';
-      if (file) {
-        photo = await new Promise(res => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.readAsDataURL(file);
-        });
-      }
-      state.teams.push({
-        id: 'T' + Date.now(),
-        name: document.getElementById('teamName').value.trim(),
-        sponsor: document.getElementById('teamSponsor').value.trim(),
-        captain: document.getElementById('teamCaptain').value.trim(),
-        icon: document.getElementById('teamIcon').value.trim(),
-        purse: Number(document.getElementById('teamPurse').value) || 100000,
-        photo
-      });
-      e.target.reset();
-      saveState(); renderAll();
-    });
 
     function deleteTeam(id) {
-      if (state.teams.length <= 2) return alert('Keep at least 2 teams.');
-      state.players.forEach(p => { if (p.teamId === id) { p.teamId = null; p.status = 'PENDING'; p.soldPrice = 0; } });
       state.teams = state.teams.filter(t => t.id !== id);
-      saveState(); renderAll();
+      saveState();
+      renderAll();
+    }
+
+    function sellPlayer() {
+      const name = (document.getElementById('auctionPlayer').value || '').trim();
+      const bid = Number(document.getElementById('auctionBid').value || 0);
+      const teamId = document.getElementById('auctionTeam').value;
+      if (!name) return;
+      const team = state.teams.find(t => t.id === teamId);
+      state.players.push({ name, bid, team: team ? team.name : 'Unassigned' });
+      document.getElementById('auctionPlayer').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function generateFixtures() {
+      const list = [];
+      for (let i = 0; i < state.teams.length; i++) {
+        for (let j = i + 1; j < state.teams.length; j++) {
+          list.push(`${state.teams[i].name} vs ${state.teams[j].name}`);
+        }
+      }
+      state.fixtures = list.length ? list : ['Add at least 2 teams to generate fixtures'];
+      saveState();
+      switchTab('tournaments');
+    }
+
+    function addBall(runs, isWicket) {
+      state.score.runs += runs;
+      if (isWicket) state.score.wickets = Math.min(10, state.score.wickets + 1);
+      state.score.balls += 1;
+      saveState();
+      renderAll();
     }
 
     function drawPoster() {
-      const sel = document.getElementById('posterTeamSelect');
-      const team = getTeam(sel.value) || state.teams[0];
-      if (!team) return;
       const canvas = document.getElementById('posterCanvas');
+      const sel = document.getElementById('posterTeamSelect');
+      if (!canvas || !sel) return;
       const ctx = canvas.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 600, 750);
-      grad.addColorStop(0, '#18140b'); grad.addColorStop(0.6, '#090b0f'); grad.addColorStop(1, '#040507');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 600, 750);
-
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 6;
-      ctx.strokeRect(24, 24, 552, 702);
-
-      // Strictly NO tournament name on poster
-      ctx.fillStyle = '#d4af37'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('OFFICIAL SQUAD POSTER', 300, 82);
-
-      ctx.fillStyle = '#ffffff'; ctx.font = '900 44px sans-serif';
-      ctx.fillText(team.name.toUpperCase(), 300, 145);
-
-      ctx.fillStyle = '#e5c158'; ctx.font = '600 22px sans-serif';
-      ctx.fillText('Sponsor: ' + team.sponsor, 300, 190);
-
-      ctx.save();
-      ctx.beginPath(); ctx.arc(300, 355, 115, 0, Math.PI * 2); ctx.clip();
-      if (team.photo) {
-        const img = new Image();
-        img.onload = () => { ctx.drawImage(img, 185, 240, 230, 230); drawPosterText(ctx, team); };
-        img.src = team.photo;
-        return;
-      } else {
-        ctx.fillStyle = '#1f2430'; ctx.fillRect(185, 240, 230, 230);
-        ctx.fillStyle = '#d4af37'; ctx.font = 'bold 64px sans-serif';
-        ctx.fillText(team.name.slice(0, 2).toUpperCase(), 300, 378);
-      }
-      ctx.restore();
-      drawPosterText(ctx, team);
+      const teamName = sel.value || 'MYcricket';
+      ctx.fillStyle = '#0b0d12';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(teamName, 36, 105);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('MYcricket Official Squad Poster', 36, 155);
     }
-    function drawPosterText(ctx, team) {
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(300, 355, 115, 0, Math.PI * 2); ctx.stroke();
-
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('Captain: ' + team.captain, 300, 560);
-      ctx.fillStyle = '#d4af37'; ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('Icon Player: ' + team.icon, 300, 615);
-    }
-
-    document.getElementById('posterTeamSelect').addEventListener('change', drawPoster);
-    document.getElementById('downloadPosterBtn').addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.download = (getTeam(document.getElementById('posterTeamSelect').value)?.name || 'team') + '-poster.png';
-      a.href = document.getElementById('posterCanvas').toDataURL('image/png');
-      a.click();
-    });
-
-    function renderTeams() {
-  const sel = document.getElementById('posterTeamSelect');
-  const prev = sel ? sel.value : '';
-  if (sel) {
-    sel.innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-    if (state.teams.some(t => t.id === prev)) sel.value = prev;
-  }
-
-  const list = document.getElementById('teamsList');
-  if (list) {
-    list.innerHTML = state.teams.map(t => `
-      <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2">
-        <div class="text-sm">
-          <div class="font-bold text-amber-400">${t.name}</div>
-          <div class="text-slate-300">Squad: ${(t.players || []).length}</div>
-        </div>
-        <button onclick="deleteTeam('${t.id}')" class="px-2.5 py-1 rounded bg-red-600/80 text-white text-xs">Delete</button>
-      </div>
-    `).join('');
-  }
-  drawPoster();
-}
-
 
     function renderAll() {
-      renderHome(); renderTournaments(); renderAuction(); renderScoring(); renderScorecard(); renderPlayers(); renderTeams();
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.add('hidden'));
+      const activeView = document.getElementById('view-' + state.tab) || document.getElementById('view-home');
+      activeView.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        btn.className = active
+          ? 'tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-gold text-obsidian'
+          : 'tab-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800';
+      });
+
+      const overs = `${Math.floor(state.score.balls / 6)}.${state.score.balls % 6}`;
+      document.getElementById('liveScoreText').textContent = `${state.score.runs} / ${state.score.wickets} (${overs} ov)`;
+      document.getElementById('scorecardSummary').textContent = `Current Total: ${state.score.runs}/${state.score.wickets} in ${overs} overs.`;
+
+      const topBuy = [...state.players].sort((a, b) => b.bid - a.bid)[0];
+      document.getElementById('homeLeaders').textContent = topBuy
+        ? `Top Auction Buy: ${topBuy.name} (${topBuy.team}) — ₹${topBuy.bid}`
+        : 'No auction bids recorded yet.';
+
+      const fxHtml = (state.fixtures.length ? state.fixtures : ['No fixtures yet']).map(f => `<div>• ${f}</div>`).join('');
+      document.getElementById('homeFixtures').innerHTML = fxHtml;
+      document.getElementById('fixturesList').innerHTML = fxHtml;
+
+      document.getElementById('auctionTeam').innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+      document.getElementById('auctionLog').innerHTML = state.players.map(p => `<div>${p.name} → ${p.team} (₹${p.bid})</div>`).join('') || 'No sold players yet.';
+      document.getElementById('playersList').innerHTML = document.getElementById('auctionLog').innerHTML;
+
+      const sel = document.getElementById('posterTeamSelect');
+      const prev = sel.value;
+      sel.innerHTML = state.teams.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+      if (prev && state.teams.some(t => t.name === prev)) sel.value = prev;
+
+      document.getElementById('teamsList').innerHTML = state.teams.map(t => `
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+          <span class="font-medium text-gold">${t.name}</span>
+          <button type="button" onclick="deleteTeam('${t.id}')" class="text-xs px-2.5 py-1 rounded bg-red-700/80">Remove</button>
+        </div>
+      `).join('');
+
+      drawPoster();
     }
+
     renderAll();
   </script>
 </body>
