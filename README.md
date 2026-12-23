@@ -1,2 +1,0 @@
-# MYcricket
-MYcricket web app
