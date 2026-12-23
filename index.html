@@ -661,24 +661,28 @@
     });
 
     function renderTeams() {
-      const sel = document.getElementById('posterTeamSelect');
-      const prev = sel.value;
-      sel.innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-      sel.value = state.teams.some(t => t.id === prev) ? prev : state.teams[0]?.id;
+  const sel = document.getElementById('posterTeamSelect');
+  const prev = sel ? sel.value : '';
+  if (sel) {
+    sel.innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+    if (state.teams.some(t => t.id === prev)) sel.value = prev;
+  }
 
-      document.getElementById('teamsList').innerHTML = state.teams.map(t => `
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex justify-between items-start gap-3">
-          <div class="text-sm">
-            <div class="font-bold text-amber-300 text-base">${t.name}</div>
-            <div class="text-slate-300">Sponsor: ${t.sponsor}</div>
-            <div class="text-xs text-slate-400">Captain: ${t.captain} • Icon: ${t.icon}</div>
-            <div class="text-xs text-emerald-400 mt-1">Purse Rem: ₹${teamRemaining(t).toLocaleString()}</div>
-          </div>
-          <button onclick="deleteTeam('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs">Delete</button>
+  const list = document.getElementById('teamsList');
+  if (list) {
+    list.innerHTML = state.teams.map(t => `
+      <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2">
+        <div class="text-sm">
+          <div class="font-bold text-amber-400">${t.name}</div>
+          <div class="text-slate-300">Squad: ${(t.players || []).length}</div>
         </div>
-      `).join('');
-      drawPoster();
-    }
+        <button onclick="deleteTeam('${t.id}')" class="px-2.5 py-1 rounded bg-red-600/80 text-white text-xs">Delete</button>
+      </div>
+    `).join('');
+  }
+  drawPoster();
+}
+
 
     function renderAll() {
       renderHome(); renderTournaments(); renderAuction(); renderScoring(); renderScorecard(); renderPlayers(); renderTeams();
