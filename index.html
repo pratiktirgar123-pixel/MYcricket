@@ -270,18 +270,15 @@
       const sel = document.getElementById('posterTeamSelect');
       const prev = sel.value;
       sel.innerHTML = state.teams.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
-      if (prev && state.teams.some(t => t.name === prev)) sel.value = prev;
-
-      document.getElementById('teamsList').innerHTML = state.teams.map(t => `
-        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-          <span class="font-medium text-gold">${t.name}</span>
-          <button type="button" onclick="deleteTeam('${t.id}')" class="text-xs px-2.5 py-1 rounded bg-red-700/80">Remove</button>
-        </div>
-      `).join('');
-
+      if (prev && state.teams.some(t => t.name === prev)) sel.value = prev; 
+      
+            document.getElementById('teamsList').innerHTML = state.teams.map(t => `<div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center justify-between"><span class="font-medium text-gold">${t.name}</span><button type="button" onclick="deleteTeam('${t.id}')" class="text-xs px-2.5 py-1 rounded bg-red-700/80">Remove</button></div>`).join('');
+      
       drawPoster();
     }
-
+    renderAll();
+      drawPoster();
+    }
     renderAll();
   </script>
 </body>
